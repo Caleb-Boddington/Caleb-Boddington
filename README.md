@@ -10,30 +10,30 @@ A Proxmox box in a cupboard at home, built in September 2026. Everything I build
 flowchart LR
     host["Proxmox host"]
     host --> ct["Containers: DNS filtering (AdGuard Home), media streaming,<br/>photo backup, git, uptime monitoring (Uptime Kuma)"]
-    host --> vm["Virtual machines: Kali Linux on an isolated test network,<br/>Windows Server lab (being rebuilt)"]
+    host --> vm["Virtual machines: Kali Linux on an isolated test network,<br/>Windows Server lab (domain controller and helpdesk)"]
     host --> bk["Nightly backups: Proxmox Backup Server and restic,<br/>to a separate drive"]
     host --> ts["Remote access for family: Tailscale"]
     kuma["Uptime Kuma alert"] --> desk["Claude investigates"]
     desk -->|"locked-down command gate"| host
 ```
 
-The piece I'd defend in an interview is **[homelab-support-desk](https://github.com/Caleb-Boddington/homelab-support-desk)**. When Uptime Kuma sees an app go down, Claude investigates through a locked-down command gate on the host and sends one plain-English message to my phone. Its permissions come from an SSH key pinned to that gate, so it can restart the app that crashed and nothing else. On 23/09/2026 I stopped my git server on purpose; it was found, restarted, checked and reported in about 75 seconds. That's one real test on one server, so the repo is marked experimental.
+The piece I'd defend in an interview is **[homelab-support-desk](https://github.com/Caleb-Boddington/homelab-support-desk)**. When Uptime Kuma sees an app go down, Claude investigates through a locked-down command gate on the host and sends one plain-English message to my phone. Its permissions come from an SSH key pinned to that gate, so on the host it can restart the app that crashed and nothing else. On 23/09/2026 my git server was stopped on purpose; it was found, restarted, checked and reported in about 75 seconds. That's one real test on one server, so the repo is marked experimental.
 
 I also proved the backups the only way that counts: a test restore, checked byte for byte.
 
-### What's built, what's being rebuilt, what's next
+### What's built, what's next
 
 | Build | What it covers | Status |
 | --- | --- | --- |
 | Proxmox home server | Containers and VMs, DNS filtering, VPN remote access, nightly deduplicated backups | Running since September 2026 |
 | AI-assisted support desk | Uptime Kuma alerts, Claude triage through a locked-down command gate, approved fixes only | Running since 23/09/2026, [public repo](https://github.com/Caleb-Boddington/homelab-support-desk) |
-| Active Directory domain | Windows Server 2025, `lab.internal`, OUs for IT, Sales, Finance and HR, users bulk-created in PowerShell | Built in VirtualBox in August 2026 and taken down on 20/09/2026. Rebuilding on the server, October 2026 (in progress) |
-| osTicket helpdesk | IIS, PHP and MySQL, a certificate authority for secure LDAP, agents signing in with their AD accounts | Built in August 2026, taken down with the domain. Rebuilding after the domain, then working a queue of practice first-line tickets in it |
+| Active Directory domain | Windows Server 2025, `lab.internal`, OUs for IT, HR, Finance, Sales, Operations and Marketing, 20 users bulk-created from a CSV | Built in VirtualBox in August 2026 and taken down on 20/09/2026. Rebuilt on the server as DC01 (VM 201) in October 2026 |
+| osTicket helpdesk | osTicket 1.18.4 on IIS, PHP 8.3 and MySQL 8.4, with a script that raises practice first-line tickets for the domain's faults | Built in August 2026, taken down with the domain. Rebuilt on DC01 and live since 07/10/2026 |
 | Microsoft 365 tenant | Entra ID users, MFA, Conditional Access, Defender basics, then Entra Connect syncing the domain up | Planned |
 | Microsoft Sentinel | Log collection and alerting on the tenant | Planned |
 | Azure build | A cloud build, deployed and written up | Planned |
 
-The August lab only exists in my notes now, which is why I'm rebuilding it by hand, typing every step, and writing it up here as I go.
+The August lab only exists in my notes now, so the October rebuild is the one I can show. I write each part up here.
 
 ### Tools I've built
 
